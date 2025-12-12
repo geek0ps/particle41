@@ -1,0 +1,27 @@
+# AWS Configuration
+aws_region = "us-east-1"
+
+# Project Configuration
+project_name = "simple-time-service"
+environment  = "dev"
+
+# VPC Configuration
+vpc_cidr            = "10.0.0.0/16"
+public_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs = ["10.0.11.0/24", "10.0.12.0/24"]
+
+# Container Configuration
+# Using GitHub Container Registry (public image)
+# Image: ghcr.io/geek0ps/particle41:latest
+container_image = "ghcr.io/geek0ps/particle41:latest"
+
+# Alternative: If you want to use Amazon ECR instead
+# Format: <account-id>.dkr.ecr.<region>.amazonaws.com/repository-name:latest
+# Example: 123456789012.dkr.ecr.us-east-1.amazonaws.com/simple-time-service:latest
+# container_image = "<account-id>.dkr.ecr.<region>.amazonaws.com/simple-time-service:latest"
+
+# ECS Task Configuration
+task_cpu          = 256   # CPU units (256 = 0.25 vCPU)
+task_memory       = 512   # Memory in MB
+desired_task_count = 2    # Number of running tasks
+
